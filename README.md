@@ -49,6 +49,11 @@ tattva-gateway --from-json path/to/captions.json --url "https://youtu.be/i1tZN41
   --format json --out outputs/i1tZN41VKcE.transcript.json
 ```
 
+A validated capture for the sample video is included at
+`outputs/i1tZN41VKcE.transcript.json` (289 auto-generated English caption segments, 2,245 seconds).
+Run `tattva-indexer outputs/i1tZN41VKcE.transcript.json` to build or refresh its local Chroma
+passages under `data/chroma`.
+
 Optional Playwright setup for local visible-browser capture:
 
 ```bash

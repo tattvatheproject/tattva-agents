@@ -87,6 +87,12 @@ tattva-gateway --from-json captions.json --url "https://youtu.be/i1tZN41VKcE" \
   --format json --out outputs/i1tZN41VKcE.transcript.json
 ```
 
+A validated Playwright capture for video `i1tZN41VKcE` is included at
+`outputs/i1tZN41VKcE.transcript.json`. It contains 289 auto-generated English caption segments
+spanning 2,245 seconds and passes the shared transcript parser. The `tattva-indexer` command
+creates or refreshes its local Chroma passages under `data/chroma`; that runtime database is not
+part of the checked-in transcript fixture.
+
 Capture gates, missing transcripts, and invalid caption data must report the reason and point to
 the saved-JSON command as the offline continuation path.
 
