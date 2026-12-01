@@ -111,6 +111,21 @@ the saved-JSON command as the offline continuation path.
 - Citation timestamps and URLs must be resolved from indexed passages rather than invented by the
   language model.
 
+## Create the local Chroma database
+
+1. Install the project dependencies with `.venv/bin/pip install -e ".[dev]"`; `chromadb` is a
+   project dependency.
+2. Obtain a validated transcript JSON from the gateway or provide a saved transcript file.
+3. From the repository root, run:
+
+   ```bash
+   .venv/bin/tattva-indexer outputs/i1tZN41VKcE.transcript.json --persist-dir data/chroma
+   ```
+
+This creates or refreshes the `tattva_passages` collection under `data/chroma`. Chroma downloads
+its default embedding model on first use when it is not cached. The database is local runtime data
+and is not committed; rerun the indexer command to recreate it from the transcript.
+
 ## Evaluation plan and targets
 
 Compare two modes on the same frozen transcripts, model, prompt intent, and human-reviewed

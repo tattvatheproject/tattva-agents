@@ -51,8 +51,6 @@ tattva-gateway --from-json path/to/captions.json --url "https://youtu.be/i1tZN41
 
 A validated capture for the sample video is included at
 `outputs/i1tZN41VKcE.transcript.json` (289 auto-generated English caption segments, 2,245 seconds).
-Run `tattva-indexer outputs/i1tZN41VKcE.transcript.json` to build or refresh its local Chroma
-passages under `data/chroma`.
 
 Optional Playwright setup for local visible-browser capture:
 
@@ -85,10 +83,20 @@ timestamps, and YouTube deep links. Passage IDs are deterministic for the same t
 chunking settings. Chroma uses its local default embedding function and persists the collection
 under `data/chroma`; the embedding model is downloaded on first use if it is not cached.
 
-```bash
-tattva-indexer outputs/i1tZN41VKcE.transcript.json
-tattva-indexer outputs/i1tZN41VKcE.transcript.json --persist-dir data/chroma --max-words 120 --overlap-words 20
-```
+### Create the local Chroma database
+
+1. Install the project dependencies from the setup section above; `chromadb` is included.
+2. Provide a validated transcript JSON, such as `outputs/i1tZN41VKcE.transcript.json` generated
+   by the gateway.
+3. From the repository root, create or refresh the persistent store:
+
+   ```bash
+   .venv/bin/tattva-indexer outputs/i1tZN41VKcE.transcript.json --persist-dir data/chroma
+   ```
+
+The command writes the `tattva_passages` collection to `data/chroma`. The first run may download
+the default embedding model. This database is local runtime data and is not committed to Git.
+Optional chunk sizing can be set with `--max-words 120 --overlap-words 20`.
 
 ```python
 from pathlib import Path
