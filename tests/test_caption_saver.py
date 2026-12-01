@@ -256,8 +256,16 @@ def test_supplied_json_reaches_same_parser_without_network_or_browser(tmp_path):
     def forbidden_browser(*args, **kwargs):
         raise AssertionError("Browser must never be launched for saved JSON")
 
+    class ForbiddenNetworkBackend:
+        def list_tracks(self, video_id):
+            pytest.fail("YouTube must not be contacted for saved JSON")
+
+        def fetch_track(self, video_id, track):
+            pytest.fail("YouTube must not be contacted for saved JSON")
+
     gw = TranscriptGateway(
         cache=cache,
+        backend=ForbiddenNetworkBackend(),
         metadata_client=NullMetadataClient(),
         caption_saver=forbidden_browser,
         parser=spy_parser,

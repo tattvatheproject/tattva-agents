@@ -47,7 +47,7 @@ evidence. Items still uncertain after the single retry must remain explicitly fl
 
 | Component | Requirements | Status |
 |---|---|---|
-| 1. Transcript gateway | Validate video identity and English captions; prefer manual tracks; return a frozen transcript with stable segment indices, timestamps, and a content hash. Support saved caption JSON for reproducible or offline ingestion. | Implemented and tested |
+| 1. Transcript gateway | Validate video identity and English captions; prefer manual tracks; return a frozen transcript with stable segment indices, timestamps, and a content hash. Support cache-first local caption capture and saved caption JSON for reproducible or offline ingestion. | Implemented and tested |
 | 2. Passage indexer | Normalize caption text, remove common non-speech cues, create deterministic overlapping passages, preserve source segment ranges and timestamp links, and persist searchable embeddings in Chroma. | Implemented and tested |
 | 3. Notes generator | Produce a schema-validated draft containing a summary, key ideas, attributed claims, speaker-hedging indicators, and source citations. Long transcripts may be sectioned and checkpointed. | Implemented and tested |
 | 4. Evidence retriever | Retrieve the most relevant timestamped transcript passages for note items. | Planned |
@@ -58,10 +58,42 @@ evidence. Items still uncertain after the single retry must remain explicitly fl
 The YouTube MCP server supports interactive transcript checks and retrieval but is not a substitute
 for the bounded pipeline above.
 
+## Transcript gateway input behavior
+
+The gateway accepts a YouTube URL/video ID or saved caption JSON:
+
+- **URL:** Resolve the URL to the existing video-ID cache key first. On a valid cache hit,
+  re-validate the cached transcript with the shared parser without launching a browser or
+  contacting YouTube. On a cache miss, `--capture` (or
+  `TATTVA_CAPTURE_MODE=playwright`) uses a visible local Playwright browser by default, opens
+  the video, selects English captions, prefers a manual track when identifiable, and captures
+  transcript text and timestamps in order. Validate the captured payload before writing it with
+  the existing cache writer. Failed capture or validation must not replace an existing cache
+  entry. The standalone `tattva-capture-captions` command uses this same cache-first saver.
+- **Saved JSON:** Validate the supplied file with the same parser and do not contact YouTube or
+  launch a browser. If the file contains neither a video ID nor source URL, pass `--url` separately.
+
+The parser accepts numeric timestamps in seconds or display strings in `MM:SS` /
+`HH:MM:SS` form. If a cue omits duration, it infers the duration from the next cue's start; all
+validated `TranscriptSegment.start` and `duration` values are seconds.
+
+```bash
+# Capture on a cache miss; the default browser is visible.
+tattva-gateway "https://youtu.be/i1tZN41VKcE" --capture --format json \
+  --out outputs/i1tZN41VKcE.transcript.json
+
+# Offline input; --url is required only when the JSON has no video identity.
+tattva-gateway --from-json captions.json --url "https://youtu.be/i1tZN41VKcE" \
+  --format json --out outputs/i1tZN41VKcE.transcript.json
+```
+
+Capture gates, missing transcripts, and invalid caption data must report the reason and point to
+the saved-JSON command as the offline continuation path.
+
 ## Data and provenance requirements
 
 - A transcript contains one video ID, source URL, English caption track, metadata, ordered caption
-  segments, and a content SHA-256 identifying the frozen segment content.
+  segments, and a content SHA-256 identifying the frozen segment values.
 - A passage retains its video ID, normalized text, source segment range, start/end seconds,
   transcript hash, original source URL, and timestamp deep link.
 - Passage IDs are deterministic for the same transcript and chunking settings. The current default
