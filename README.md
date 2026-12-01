@@ -1,7 +1,7 @@
 # tattva-agents
 
 **Tattva** turns an English-captioned YouTube video into structured, timestamp-linked notes and
-checks them against the source transcript before publishing (see the capstone design doc).
+checks them against the source transcript before publishing (see the [project specification](spec.md)).
 
 ```
 1 Transcript gateway → 2 Passage indexer → 3 Notes generator → 4 Evidence retriever
