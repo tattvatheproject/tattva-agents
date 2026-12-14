@@ -32,6 +32,7 @@ dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
 [project.scripts]
 tattva-gateway = "tattva.gateway.cli:main"
 tattva-capture-captions = "tattva.gateway.caption_saver:main"
+tattva-fetch-transcripts = "tattva.gateway.restore:main"
 tattva-youtube-mcp = "tattva.mcp.youtube_server:main"
 tattva-indexer = "tattva.indexing.cli:main"
 tattva-notes = "tattva.notes.cli:main"

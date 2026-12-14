@@ -25,12 +25,14 @@ Run both before every commit. `pytest -m live` hits real YouTube; never needed f
 - `src/tattva/evaluation/` retriever, assertion-level judge, coverage, metrics, re-judge
 - `src/tattva/pipeline/` LangGraph flow, A/B runner, `tattva-benchmark`
 - `src/tattva/publishing/` Markdown / Google Docs; `src/tattva/mcp/` YouTube MCP server
-- `data/benchmarks/` the 10 frozen transcripts + golden annotations (always exactly 10 videos)
+- `data/benchmarks/` golden annotations (always exactly 10 videos). Transcripts are not committed
+  (they belong to the creators): `tattva-fetch-transcripts` restores them from
+  `data/transcripts.manifest.json`
 - `data/pilots/` Claude pilot runs (Uber `MDUYSMJmi8A`, `s9Qh9fWeOAk`, `LPZh9BOjkQs`)
 - `data/archive/` older OpenAI/Qwen runs (do not cite)
 - `outputs/` local runs, gitignored
 
-CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`, `tattva-run`,
+CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-fetch-transcripts`, `tattva-indexer`, `tattva-notes`, `tattva-run`,
 `tattva-benchmark`, `tattva-rejudge`, `tattva-assertion-metrics`, `tattva-retrieval-eval`,
 `tattva-coverage`, `tattva-judge-agreement`, `tattva-injection-eval`, `tattva-eval`,
 `tattva-youtube-mcp`.

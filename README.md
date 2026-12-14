@@ -10,6 +10,13 @@ checks every statement against the source transcript before publishing.
 
 All seven components and the YouTube MCP server are implemented and covered by offline tests.
 
+> **Disclaimer:** Tattva is a non-commercial capstone project for learning agentic AI, not a
+> paid product. All YouTube videos and their transcripts belong to their creators and rights
+> holders. Tattva makes local study notes that link back to the original videos. Transcripts are
+> not stored in this repository: `tattva-fetch-transcripts` fetches them to your machine. Not
+> affiliated with YouTube, Google or any creator. See [DISCLAIMER.md](DISCLAIMER.md) for
+> credits and details.
+
 ## Setup
 
 ```bash
@@ -39,6 +46,7 @@ LiteLLM model (Ollama, OpenAI, Gemini) works without code changes.
   --langgraph-db outputs/i1tZN41VKcE_std/lg.sqlite
 
 # 3. 10-video benchmark + coverage (see data/benchmarks/README.md)
+.venv/bin/tattva-fetch-transcripts    # restore the 10 benchmark + 3 pilot transcripts locally
 .venv/bin/tattva-benchmark data/benchmarks/transcripts --out-dir outputs/bench_v2 \
   --model anthropic/claude-sonnet-5-5 --judge-model anthropic/claude-opus-5-5
 .venv/bin/tattva-rejudge outputs/bench_v2          # full re-score of Pipeline B
@@ -238,6 +246,11 @@ report. Revision did not improve key-idea coverage.
 Pilot numbers are not comparable with the benchmark: they used judge effort `low` and `top_k=3`.
 
 ## Design pivots
+
+- **Transcripts removed from the repository:** the 13 benchmark and pilot transcripts belong to
+  the video creators, so the public repository keeps only `data/transcripts.manifest.json` (video
+  IDs and the `content_sha256` each saved result used). `tattva-fetch-transcripts` restores them
+  locally and reports any video whose captions have changed since the benchmark.
 
 - **Captions:** YouTube blocks cloud IPs, and the Data API only downloads captions for videos you
   own. We added a cache-first Playwright caption saver and `--from-json` input, and track the

@@ -1,0 +1,148 @@
+{
+  "note": "Transcripts belong to the video creators and are not stored in this repository. Restore them with `tattva-fetch-transcripts`; content_sha256 is the version the saved results used. See DISCLAIMER.md.",
+  "videos": [
+    {
+      "video_id": "31GUkCBD-Uc",
+      "path": "data/benchmarks/transcripts/31GUkCBD-Uc.json",
+      "set": "benchmark",
+      "title": "Building Closed-Loop Evals for a Multimodal Agent at Scale — Soumya Gupta & Jai Chopra, Uber",
+      "channel": "AI Engineer",
+      "canonical_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc",
+      "duration_seconds": 1298.279,
+      "fetched_at": "2026-12-04T10:57:39.113786Z",
+      "content_sha256": "0e537c9f6f6e4ece8386167b6ba4fabdac6587b3e176171722569ffd3ea06a80"
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "path": "data/benchmarks/transcripts/OYvlznJ4IZQ.json",
+      "set": "benchmark",
+      "title": "20 AI Concepts Explained in 40 Minutes",
+      "channel": "Gaurav Sen",
+      "canonical_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ",
+      "duration_seconds": 2610.0,
+      "fetched_at": "2026-12-01T07:56:03.402144Z",
+      "content_sha256": "c75b6d7f297e40995dd9935219ffbfec8a9a36bdc8f6318a9307ff6c1842c9af"
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "path": "data/benchmarks/transcripts/aircAruvnKk.json",
+      "set": "benchmark",
+      "title": "But what is a neural network? | Deep learning chapter 1",
+      "channel": "3Blue1Brown",
+      "canonical_url": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "duration_seconds": 1105.0,
+      "fetched_at": "2026-12-01T09:36:41.486873Z",
+      "content_sha256": "fe2eb2e176ee65ab5b8ef02ec598cb47e97b2350931c430e44e4deef88aa0af9"
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "path": "data/benchmarks/transcripts/eMlx5fFNoYc.json",
+      "set": "benchmark",
+      "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+      "channel": "3Blue1Brown",
+      "canonical_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+      "duration_seconds": 1569.2,
+      "fetched_at": "2026-12-02T08:03:52.059373Z",
+      "content_sha256": "6fc81569f9b9e064b6b4fd88ecb86f5c3f1c872bc6cf2d4f28cdc22e1ed4420e"
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "path": "data/benchmarks/transcripts/hX140a5klW0.json",
+      "set": "benchmark",
+      "title": "AI Writes Code Faster Than Uber Can Merge It - Preetam Dwivedi & Manjari Akella, Uber",
+      "channel": "AI Engineer",
+      "canonical_url": "https://www.youtube.com/watch?v=hX140a5klW0",
+      "duration_seconds": 1653.269,
+      "fetched_at": "2026-12-05T06:41:56.388054Z",
+      "content_sha256": "01f4b6ca1acfd0dd43e7569299d835019982b5269e05b1113fcbff523aaf6293"
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "path": "data/benchmarks/transcripts/i1tZN41VKcE.json",
+      "set": "benchmark",
+      "title": "Uber: Leading engineering through an agentic shift - The Pragmatic Summit",
+      "channel": "The Pragmatic Engineer",
+      "canonical_url": "https://www.youtube.com/watch?v=i1tZN41VKcE",
+      "duration_seconds": 2255.36,
+      "fetched_at": "2026-12-01T03:25:41.954162Z",
+      "content_sha256": "c12a635f517c200a850e8e422a5652d3483e43f8d9801614d4b8d3b180d7f897"
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "path": "data/benchmarks/transcripts/iVCDIOf7vXw.json",
+      "set": "benchmark",
+      "title": "Building a Debugging Agent Harness at Uber - Kriti Dangi",
+      "channel": "Agentic AI Foundation",
+      "canonical_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw",
+      "duration_seconds": 1749.58,
+      "fetched_at": "2026-12-04T10:22:43.223861Z",
+      "content_sha256": "7ab0c8a24d8d2cb58fc5be81f56e5c05ff7a0c22e6df22814add90822ab5fd0e"
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "path": "data/benchmarks/transcripts/kCc8FmEb1nY.json",
+      "set": "benchmark",
+      "title": "Let's build GPT: from scratch, in code, spelled out.",
+      "channel": "Andrej Karpathy",
+      "canonical_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+      "duration_seconds": 6981.76,
+      "fetched_at": "2026-12-02T08:03:55.957645Z",
+      "content_sha256": "fea8d1ebdd32ab3ff1d94632883bda5001dba6a2afca9a9298808f1053e44972"
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "path": "data/benchmarks/transcripts/mIlw5j3WyVk.json",
+      "set": "benchmark",
+      "title": "StatQuest: Random Forests Part 2: Missing data and clustering",
+      "channel": "StatQuest with Josh Starmer",
+      "canonical_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk",
+      "duration_seconds": 648.48,
+      "fetched_at": "2026-12-02T08:03:54.462813Z",
+      "content_sha256": "4f50adfde373b0b209634ea054d9e8663c2b2e0a34f70f86a7ba43e11cc8df28"
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "path": "data/benchmarks/transcripts/wjZofJX0v4M.json",
+      "set": "benchmark",
+      "title": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+      "channel": "3Blue1Brown",
+      "canonical_url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+      "duration_seconds": 1612.41,
+      "fetched_at": "2026-12-02T08:03:53.367471Z",
+      "content_sha256": "5117c9e07022b4d94aabfd032d13af97fbe04f85ce6072e9535c197db65ba212"
+    },
+    {
+      "video_id": "LPZh9BOjkQs",
+      "path": "data/pilots/LPZh9BOjkQs/transcript.json",
+      "set": "pilot",
+      "title": "Large Language Models explained briefly",
+      "channel": "3Blue1Brown",
+      "canonical_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs",
+      "duration_seconds": 456.939,
+      "fetched_at": "2026-12-02T08:03:58.428704Z",
+      "content_sha256": "5c29662d85a1605898784bd76b5ccd8abce220af3ea979c15259ee14185b1907"
+    },
+    {
+      "video_id": "MDUYSMJmi8A",
+      "path": "data/pilots/MDUYSMJmi8A/transcript.json",
+      "set": "pilot",
+      "title": "Uber’s AI infra, from the inside",
+      "channel": "The Pragmatic Engineer",
+      "canonical_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A",
+      "duration_seconds": 5659.28,
+      "fetched_at": "2026-12-03T10:39:04.675250Z",
+      "content_sha256": "f6e14beed96800932f340bb3aebe87e855fd7efa337d1da84912018f192f3a5b"
+    },
+    {
+      "video_id": "s9Qh9fWeOAk",
+      "path": "data/pilots/s9Qh9fWeOAk/transcript.json",
+      "set": "pilot",
+      "title": "System Design was HARD until I Learned these 30 Concepts",
+      "channel": "Ashish Pratap Singh",
+      "canonical_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk",
+      "duration_seconds": 1244.88,
+      "fetched_at": "2026-12-04T05:49:37.258935Z",
+      "content_sha256": "d477c8a77841f60d9ca9b66046aac1d73f7b8cd773b73068002878c58d26fd6f"
+    }
+  ]
+}

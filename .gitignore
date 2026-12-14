@@ -14,3 +14,7 @@ build/
 data/cache/
 data/chroma/
 outputs/
+
+# Video transcripts belong to their creators: restore with `tattva-fetch-transcripts`
+data/benchmarks/transcripts/*.json
+data/pilots/*/transcript.json
